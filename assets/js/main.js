@@ -99,6 +99,17 @@ async function renderPublications(selector, opts = {}) {
   if (!el) return;
   try {
     let pubs = await loadItems("assets/data/publications.json");
+    // Analyses hebdomadaires (assets/data/recherches.json) : fusionnées dans la liste, jamais bloquantes.
+    try {
+      const AXES = { economie: "Économie", commerce: "Commerce international", investissement: "Investissement" };
+      const research = await loadItems("assets/data/recherches.json");
+      research.filter((r) => r.status !== "brouillon").forEach((r) => {
+        pubs.push({
+          title: r.title, axis: r.axis, axisLabel: AXES[r.axis] || r.axis, date: r.date,
+          type: r.kind || "Analyse", excerpt: r.abstract || "", file: "recherche-article.html?id=" + encodeURIComponent(r.id)
+        });
+      });
+    } catch (e) { /* pas d'analyses : la liste reste inchangée */ }
     pubs.sort((a, b) => (a.date < b.date ? 1 : -1));
     if (opts.limit) pubs = pubs.slice(0, opts.limit);
 

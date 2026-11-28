@@ -1,8 +1,10 @@
 {
   "crons": [
-    { "path": "/api/cron-article", "schedule": "0 6 * * *" }
+    { "path": "/api/cron-article", "schedule": "0 6 * * *" },
+    { "path": "/api/cron-recherche", "schedule": "0 6 * * 6" }
   ],
   "functions": {
-    "api/cron-article.js": { "maxDuration": 60 }
+    "api/cron-article.js": { "maxDuration": 60 },
+    "api/cron-recherche.js": { "maxDuration": 300 }
   }
 }
